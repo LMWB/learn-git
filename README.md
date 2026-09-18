@@ -94,6 +94,85 @@ Push branch → creates it on GitHub
 Merge PR → GitHub cleans up automatically (if you check the “delete branch” box)
 Fetch + prune → clears stale remote references
 
+# Throw away recent commits and continue from an older commit
+
+Situation: You are working on `my-branch`, discover that the last commits are bad, and check out an older commit to investigate. You then make new commits from that old commit, leaving you with a **detached HEAD**.
+
+Example:
+
+```text
+Before:
+
+A---B---C---D---E       my-branch
+        \
+         F---G---H       HEAD (detached)
+```
+
+You want to completely abandon `D-E` and make `F-G-H` the new history of `my-branch`:
+
+```text
+After:
+
+A---B---C---F---G---H   my-branch
+                    ^
+                   HEAD
+```
+
+## 1. Move the branch to the current HEAD
+
+While still on the detached HEAD:
+
+```bash
+git branch -f my-branch HEAD
+```
+
+This moves the `my-branch` pointer to the current commit (`H`).
+
+## 2. Check out the branch again
+
+```bash
+git switch my-branch
+```
+
+You are now normally on `my-branch` again.
+
+## 3. Check the history
+
+Optional, but useful:
+
+```bash
+git log --oneline --decorate --graph --all -10
+```
+
+## 4. Update GitHub
+
+If `my-branch` already exists on GitHub, its remote version still points to the old history (`E`). Since we deliberately rewrote the branch:
+
+```bash
+git push --force-with-lease
+```
+
+`--force-with-lease` is preferred over `--force` because it refuses to overwrite the remote branch if someone else has changed it since your last fetch.
+
+## Result
+
+The existing `my-branch` on GitHub is moved to the new history:
+
+```text
+A---B---C---F---G---H   my-branch
+```
+
+If `my-branch` already has a GitHub Pull Request, the **same PR follows the branch**. No new branch and no new PR are necessary.
+
+## Important
+
+Do **not** use this blindly on a branch that other people are actively working on. You are rewriting its history.
+
+For a personal/solo feature branch, this is a clean way to say:
+
+> "Those commits were garbage. Forget them. This is the branch from now on."
+
+
 # How to check your upstream (this is the key command)
 Run:
 ```
