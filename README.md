@@ -94,6 +94,7 @@ Push branch → creates it on GitHub
 Merge PR → GitHub cleans up automatically (if you check the “delete branch” box)
 Fetch + prune → clears stale remote references
 
+<<<<<<< HEAD
 # Throw away recent commits and continue from an older commit
 
 Situation: You are working on `my-branch`, discover that the last commits are bad, and check out an older commit to investigate. You then make new commits from that old commit, leaving you with a **detached HEAD**.
@@ -173,6 +174,17 @@ For a personal/solo feature branch, this is a clean way to say:
 > "Those commits were garbage. Forget them. This is the branch from now on."
 
 
+=======
+# Fix .gitignore after commit 
+If you have not pushed the changes already do this  
+
+```
+git rm -r --cached .
+git add .
+git commit -m 'clear git cache'
+git push
+```
+>>>>>>> 7aeb7b7f2b1f6adb7db156018004e7c7ebb4b7cb
 # How to check your upstream (this is the key command)
 Run:
 ```
