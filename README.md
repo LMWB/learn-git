@@ -173,6 +173,8 @@ For a personal/solo feature branch, this is a clean way to say:
 > "Those commits were garbage. Forget them. This is the branch from now on."
 
 # Fix .gitignore after commit 
+Given the situation that you did ```git add .``` and ```git commit -m 'commit message'``` several times during your normal work flow and suddenly recognize that a lot of build artifacts are commit to (e.g. the debug folder which contains many useless files and do not need to be pushed). 
+
 If you have not pushed the changes already do this  
 
 ```
