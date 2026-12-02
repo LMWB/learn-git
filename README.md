@@ -1,7 +1,8 @@
 # learn-git
+
 learn how to use git on terminal
 
-# start a repo
+## start a repo
 
 git init  
 
@@ -12,6 +13,7 @@ git pull --prune
 
 
 ## basic workflow git commands  
+
 git status   
 git add .  
 git commit -m 'some text explaining this commit'  
@@ -19,23 +21,27 @@ git push
 git pull  
 
 ## checking remote connection and status
+
 git remote -v  
 git branch -vv  
 
 git push -set-upstream origin <branch-name>  
 
-## esle
+## else 
+
 gitk  # build in git GUI  
 git log --format="%h  %ad | %cd | %s" --date=iso  
 [git format](https://spinkney.github.io/cheatsheet//git-log-format)  
 
 ## merge branches
+
 git merge <feature-x> 
 git merge --no-ff <feature-x> # prevent side lopes in git GUI  
 git merge --no-ff -X theirs <feature-x>  # force merge with merge conflicts, use the files from the <feature-x>  
 
 
 # 🚀 Meine Git Start-Routine
+
 1. Den Status prüfen (Der Blick in den Briefkasten)  
 `git fetch`  
 Lädt die Änderungen vom Server, ohne den eigenen Code zu berühren.  
