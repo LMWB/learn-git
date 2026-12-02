@@ -1,18 +1,39 @@
 # learn-git
 learn how to use git on terminal
 
-# git commands  
+# start a repo
+
+git init  
+
+git clone <link>  
+git checkout <branch_to_checkout_to>  
+git fetch --prune  
+git pull --prune  
+
+
+## basic workflow git commands  
 git status   
 git add .  
 git commit -m 'some text explaining this commit'  
 git push  
-pit pull  
-gitk  
-git checkout <branch_to_checkout_to>  
-git clone <link>  
-git fetch --prune  
-git pull --prune  
-git merge --no-ff feature-x  
+git pull  
+
+## checking remote connection and status
+git remote -v  
+git branch -vv  
+
+git push -set-upstream origin <branch-name>  
+
+## esle
+gitk  # build in git GUI  
+git log --format="%h  %ad | %cd | %s" --date=iso  
+[git format](https://spinkney.github.io/cheatsheet//git-log-format)  
+
+## merge branches
+git merge <feature-x> 
+git merge --no-ff <feature-x> # prevent side lopes in git GUI  
+git merge --no-ff -X theirs <feature-x>  # force merge with merge conflicts, use the files from the <feature-x>  
+
 
 # 🚀 Meine Git Start-Routine
 1. Den Status prüfen (Der Blick in den Briefkasten)  
