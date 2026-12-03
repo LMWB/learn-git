@@ -2,6 +2,8 @@
 
 learn how to use git on terminal
 
+# Overview of the most used commands 
+
 ## start a repo
 
 git init  
@@ -145,7 +147,7 @@ A---B---C---F---G---H   my-branch
                    HEAD
 ```
 
-## 1. Move the branch to the current HEAD
+1. Move the branch to the current HEAD  
 
 While still on the detached HEAD:
 
@@ -155,7 +157,7 @@ git branch -f my-branch HEAD
 
 This moves the `my-branch` pointer to the current commit (`H`).
 
-## 2. Check out the branch again
+2. Check out the branch again  
 
 ```bash
 git switch my-branch
@@ -163,7 +165,7 @@ git switch my-branch
 
 You are now normally on `my-branch` again.
 
-## 3. Check the history
+3. Check the history  
 
 Optional, but useful:
 
@@ -171,7 +173,7 @@ Optional, but useful:
 git log --oneline --decorate --graph --all -10
 ```
 
-## 4. Update GitHub
+4. Update GitHub  
 
 If `my-branch` already exists on GitHub, its remote version still points to the old history (`E`). Since we deliberately rewrote the branch:
 
@@ -181,7 +183,7 @@ git push --force-with-lease
 
 `--force-with-lease` is preferred over `--force` because it refuses to overwrite the remote branch if someone else has changed it since your last fetch.
 
-## Result
+5. Result  
 
 The existing `my-branch` on GitHub is moved to the new history:
 
@@ -191,7 +193,7 @@ A---B---C---F---G---H   my-branch
 
 If `my-branch` already has a GitHub Pull Request, the **same PR follows the branch**. No new branch and no new PR are necessary.
 
-## Important
+6. Important  
 
 Do **not** use this blindly on a branch that other people are actively working on. You are rewriting its history.
 
@@ -204,7 +206,7 @@ Given the situation that you did ```git add .``` and ```git commit -m 'commit me
 
 If you have not pushed the changes already do this  
 
-```
+```bash
 git rm -r --cached .
 git add .
 git commit -m 'clear git cache'
@@ -213,7 +215,7 @@ git push
 
 # How to check your upstream (this is the key command)
 Run:
-```
+```bash
 git branch -vv
 ```
 
@@ -234,19 +236,25 @@ Given the situation that one branch (e.g. main) has commits that are not on your
 Diese Methode ist am sichersten, da sie deine aktuellen (ungespeicherten) Änderungen kurzzeitig "parkt", die Änderungen deines Kollegen holt und deine Arbeit dann wieder oben drauf legt. 
 
 Änderungen zwischenparken:
-```
+
+```bash
 git stash
 ```
+
 (Dies räumt dein Arbeitsverzeichnis auf und speichert deine Änderungen in einem temporären Speicher.)
 
 Updates vom Server holen:
-```
+
+```bash
 git pull origin main
 ```
+
 Deine Änderungen zurückholen:
-```
+
+```bash
 git stash pop
 ```
+
 Normal weitermachen:
 Jetzt kannst du wie gewohnt git add ., git commit -m "..." und git push ausführen.
 
@@ -254,20 +262,26 @@ Jetzt kannst du wie gewohnt git add ., git commit -m "..." und git push ausführ
 Wenn du deine Arbeit lieber direkt dokumentieren willst, bevor du die Sachen vom Kollegen ziehst:
 
 Lokal committen:
-```
+
+```bash
 git add .
 git commit -m "Mein aktueller Stand"
 ```
+
 Mit Rebase ziehen:
-```
+
+```bash
 git pull --rebase origin main
 ```
+
 Warum --rebase? Es nimmt deinen neuen Commit, setzt ihn kurz beiseite, holt die Änderungen vom Kollegen und setzt deinen Commit dann ans Ende der Kette. Das hält die Historie sauber und linear.  
 
 Hochladen:
-```
+
+```bash
 git push origin main
 ```
+
 **Tipp:** Nutze Option 1, wenn deine Änderungen noch sehr "unfertig" sind, und Option 2, wenn du eigentlich bereit zum Pushen wärst.
 
 Das einfache `git push` funktioniert auch. Git ist heute sehr schlau vorkonfiguriert ist. In der Standardeinstellung geht Git davon aus, dass dein aktueller Branch (in deinem Fall main) auf den gleichnamigen Branch beim Standard-Server (origin) hochgeladen werden soll. Das Kommando `git push` ist also quasi die Kurzform von `git push origin main`.  
@@ -283,6 +297,90 @@ Solltest du mal mitten in einer Arbeit stecken und der `pull` verweigert den Die
 - `git pull` (Updates holen)
 - `git stash pop` (Arbeit wieder herausholen)
 
+# Personal access token and SSH - key
+
+Since August 2021, GitHub no longer accepts your account password for Git over HTTPS. You need either a personal access token (PAT) or SSH keys.  
+
+## Option 1: Personal access token (quickest)
+On GitHub, go to Settings → Developer settings → Personal access tokens → Fine-grained tokens (or "Tokens (classic)").
+Create a token with write access to the repo (for a classic token, tick the repo scope). Copy it right away, because GitHub only shows it once.
+Run `git` push again. When it asks for a password, paste the token instead of your account password.
+To avoid retyping it every time, store it:
+
+```bash
+git config --global credential.helper store
+```
+
+Do this before the next push, so the token is saved after you enter it. It's saved in plain text in `~/.git-credentials`. For something more secure, install GitHub CLI (`gh auth login`) or Git Credential Manager instead.  
+
+## Option 2: SSH keys (best long-term)
+Generate a key:
+
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+Press Enter to accept the defaults.
+
+Print the public key:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+On GitHub, go to Settings → SSH and GPG keys → New SSH key and paste it in.
+Switch your existing clone from HTTPS to SSH:
+
+```bash
+git remote set-url origin git@github.com:LMWB/learn-boundary-scan.git
+```
+
+Test the connection with `ssh -T git@github.com`, then run `git push`.  
+
+Also check your identity is set so commits are attributed properly:  
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your_email@example.com"
+```
+
+If you have 2FA enabled on GitHub, a token or SSH key is required either way, so one of these two options is the way forward.
+
+## View the content of git config --global
+
+Use the --list flag:
+
+```bash
+git config --global --list
+```
+
+This prints every setting from your global config file (`~/.gitconfig`), one `key=value` per line, for example `user.name`, `user.email` and `credential.helper`.
+
+A few useful variations:
+
+Show where each setting comes from:
+
+```bash
+git config --global --list --show-origin
+```
+Read a single value:
+
+```bash
+git config --global user.email
+```
+
+View the raw file directly:
+
+```bash
+cat ~/.gitconfig
+```
+Edit it in your default editor:
+
+```bash
+git config --global --edit
+```
+
+If you drop `--global` and run `git config --list` inside your repo, you'll see the combined result of system, global and repo-level settings, with repo settings taking priority.  
 
 
 
