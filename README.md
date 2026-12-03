@@ -328,8 +328,9 @@ Print the public key:
 cat ~/.ssh/id_ed25519.pub
 ```
 
-On GitHub, go to Settings → SSH and GPG keys → New SSH key and paste it in.
-Switch your existing clone from HTTPS to SSH:
+On GitHub, go to Settings → SSH and GPG keys → New SSH key and paste it in.  
+
+If neccessary, switch your existing clone from HTTPS to SSH:
 
 ```bash
 git remote set-url origin git@github.com:LMWB/learn-boundary-scan.git
